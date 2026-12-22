@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e8df">
+<title>A Little Surprise for Uly ♡</title>
+<style>
+:root{--cream:#fff7ef;--paper:#fffaf4;--pink:#d99a9a;--rose:#a85f67;--ink:#50312d;--muted:#8d6d65}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#fff9f2 0,#f4e2d7 42%,#ead3c7 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input{font:inherit}.shell{width:min(100%,760px);margin:auto;padding:22px 16px 38px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border:1px solid #e5cfc2;border-radius:28px;background:#fff8f1d9;box-shadow:0 5px 18px #79554818;font-family:Arial,sans-serif;font-weight:700}
+.top .brand{font-size:16px}.top button{border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.panel{margin:22px auto;background:#fff8f1e8;border:1px solid #e7d1c5;border-radius:22px;padding:28px 22px;box-shadow:0 14px 35px #684c3e20;text-align:center}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:700 10px Arial,sans-serif;color:var(--muted)}
+h1{font-size:clamp(34px,8vw,58px);font-weight:400;font-style:italic;line-height:1.05;margin:14px 0;color:#623b35}
+h2{font-size:27px;font-weight:400;font-style:italic;margin:0 0 10px}
+p{line-height:1.65}.sub{color:#775b53;font-size:15px}
+.heart{color:#b56e75}.btn{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(135deg,#c98489,#a75f69);color:white;font:700 14px Arial,sans-serif;box-shadow:0 5px 12px #92545b30;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.secondary{background:#fff4eb;color:#714c47;border:1px solid #e6cfc2;box-shadow:none}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.choice{padding:13px 10px;border:1px solid #e5c9c0;background:#fffaf5;border-radius:14px;color:#654740;cursor:pointer;font-weight:700}
+.choice:hover,.choice.selected{background:#f4d9d7;border-color:#c8898b}
+.hint{min-height:24px;color:#9c6268;font:13px Arial,sans-serif}
+.page-wrap{display:none;margin:20px auto 0}
+.page-img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 35px #654b3b24}
+.pager{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px auto}
+.count{font:700 14px Arial,sans-serif;letter-spacing:2px;min-width:58px;text-align:center}
+.overlay{position:fixed;inset:0;background:#3e2925a8;display:none;place-items:center;padding:18px;z-index:5}
+.modal{width:min(100%,430px);background:#fff8f1;border:1px solid #e7cfc1;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 20px 70px #1e100f55}
+.modal h2{font-size:31px}.modal p{font-size:17px;color:#694b45}
+.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.qrbox{display:none;margin-top:18px;padding:14px;background:#fff;border-radius:16px;border:1px dashed #d8b7ad}
+.qrbox img{width:180px;height:180px;max-width:100%}
+footer{text-align:center;color:#9a7c73;font:11px Arial,sans-serif;margin:24px 0}
+@media(min-width:650px){.shell{padding-top:30px}.panel{padding:38px 42px}.page-wrap{max-width:680px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <button aria-label="Beranda" onclick="goHome()">⌂</button>
+    <div class="brand">Uly’s Birthday <span class="heart">♡</span></div>
+    <button aria-label="QR Code" onclick="toggleQR()">▦</button>
+  </header>
+
+  <section class="panel" id="welcome">
+    <div class="kicker">a tiny website, made with care</div>
+    <h1>A Little Surprise<br>for Uly <span class="heart">♡</span></h1>
+    <p class="sub">Hii, selamat datang, Uly! ✿<br>Sebelum masuk, pilih dulu code rahasianya, yaa.</p>
+    <p class="sub">Petunjuk kecil: ada satu tanggal yang spesial banget buat kamu.</p>
+    <div class="choices" id="choices">
+      <button class="choice" data-code="170101">170101</button>
+      <button class="choice" data-code="170110">170110</button>
+      <button class="choice" data-code="110170">110170</button>
+      <button class="choice" data-code="171010">171010</button>
+      <button class="choice" data-code="011710">011710</button>
+      <button class="choice" data-code="101170">101170</button>
+    </div>
+    <div class="hint" id="hint" aria-live="polite">Pilih satu kode untuk membuka kejutan ♡</div>
+    <button class="btn" onclick="checkCode()">Open my surprise ♡</button>
+  </section>
+
+  <section class="page-wrap" id="pages">
+    <img class="page-img" id="pageImage" src="assets/page1.webp" alt="Halaman ulang tahun Uly">
+    <div class="pager">
+      <button class="btn secondary" onclick="previousPage()">‹</button>
+      <div class="count" id="pageCount">1 / 6</div>
+      <button class="btn" onclick="nextPage()">Next ♡</button>
+    </div>
+  </section>
+
+  <section class="panel" id="share" style="display:none">
+    <div class="kicker">share the little surprise</div><h2>QR Code untuk Uly ♡</h2>
+    <p class="sub">Setelah website ini dipublikasikan, QR code akan mengarah ke alamat website yang sedang dibuka.</p>
+    <div class="qrbox" id="qrbox"><img id="qrImage" alt="QR code website"><p class="sub" id="qrUrl"></p><button class="btn secondary" onclick="downloadQR()">Simpan QR</button></div>
+  </section>
+  <footer>made with a little love & lots of wishes · for Uly ♡</footer>
+</main>
+
+<div class="overlay" id="surprise">
+  <div class="modal">
+    <div class="kicker">one little thing before the next page</div>
+    <h2 id="surpriseTitle">Tunggu dulu, Uly… ♡</h2>
+    <p id="surpriseText"></p>
+    <div class="modal-actions">
+      <button class="btn" onclick="acceptSurprise()">Aku siap ♡</button>
+      <button class="btn secondary" onclick="anotherSurprise()">Satu lagi dong</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const images = ['assets/page1.webp','assets/page2.webp','assets/page3.webp','assets/page4.webp','assets/page5.webp','assets/page6.webp'];
+const sweet = [
+  ['Sebelum lanjut…','Kalau senyum kamu bisa jadi halaman, kayaknya aku nggak bakal pernah selesai membacanya. ♡'],
+  ['Boleh jujur sebentar?','Dari banyak hal baik yang bisa ditemui hari ini, mengenal Uly adalah salah satu yang patut disyukuri.'],
+  ['Satu gombalan kecil…','Kamu tahu bedanya Uly sama bintang? Bintang menghiasi langit, kalau Uly punya cara sendiri bikin hari terasa lebih indah. ✨'],
+  ['Jangan buru-buru yaa','Kalau bahagia punya alamat, semoga salah satu jalannya selalu menemukan kamu.'],
+  ['Sebelum halaman terakhir…','Kamu nggak harus jadi sempurna untuk pantas mendapat hal-hal baik. Jadi Uly yang sekarang pun sudah berharga. ♡']
+];
+let selected = null, page = 0, pending = null, lastSweet = -1;
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected'); selected=b.dataset.code;
+  document.getElementById('hint').textContent='Kode '+selected+' dipilih. Yakin ini jawabannya?';
+}));
+function checkCode(){
+  const hint=document.getElementById('hint');
+  if(!selected){hint.textContent='Pilih salah satu kode dulu yaa, Uly ♡';return;}
+  if(selected==='170110'){
+    document.getElementById('welcome').style.display='none';
+    document.getElementById('pages').style.display='block';
+    page=0;showPage();
+  }else{hint.textContent='Hehe, belum tepat. Coba satu kode yang lain yaa ♡';}
+}
+function showPage(){
+  document.getElementById('pageImage').src=images[page];
+  document.getElementById('pageCount').textContent=(page+1)+' / 6';
+  document.querySelector('.pager .btn:last-child').textContent=page===5?'Back to start ♡':'Next ♡';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openSurprise(next){
+  pending=next;
+  let idx; do{idx=Math.floor(Math.random()*sweet.length)}while(idx===lastSweet && sweet.length>1);
+  lastSweet=idx;
+  document.getElementById('surpriseTitle').textContent=sweet[idx][0];
+  document.getElementById('surpriseText').textContent=sweet[idx][1];
+  document.getElementById('surprise').style.display='grid';
+}
+function acceptSurprise(){
+  document.getElementById('surprise').style.display='none';
+  if(pending==='restart'){page=0;showPage();return;}
+  page=pending;showPage();
+}
+function anotherSurprise(){
+  let idx; do{idx=Math.floor(Math.random()*sweet.length)}while(idx===lastSweet && sweet.length>1);
+  lastSweet=idx;
+  document.getElementById('surpriseTitle').textContent=sweet[idx][0];
+  document.getElementById('surpriseText').textContent=sweet[idx][1];
+}
+function nextPage(){if(page===5){openSurprise('restart');return;}openSurprise(page+1);}
+function previousPage(){if(page===0){document.getElementById('pages').style.display='none';document.getElementById('welcome').style.display='block';return;}page--;showPage();}
+function goHome(){document.getElementById('pages').style.display='none';document.getElementById('welcome').style.display='block';document.getElementById('share').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function toggleQR(){
+  const s=document.getElementById('share'), box=document.getElementById('qrbox');
+  s.style.display=s.style.display==='none'?'block':'none';
+  if(s.style.display==='block'){
+    box.style.display='block';
+    const url=location.href;
+    document.getElementById('qrUrl').textContent=url;
+    document.getElementById('qrImage').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url);
+  }
+}
+function downloadQR(){
+  const a=document.createElement('a');a.href=document.getElementById('qrImage').src;a.download='QR-Uly-Birthday.png';a.target='_blank';a.click();
+}
+</script>
+</body>
+</html>
